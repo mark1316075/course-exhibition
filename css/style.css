@@ -335,6 +335,9 @@ h3 {
 .stagger-3 { transition-delay: 0.3s; }
 .stagger-4 { transition-delay: 0.4s; }
 
+/* === Hidden utility (for loading states) === */
+.hidden { display: none !important; }
+
 /* === Loading / Placeholder === */
 .loading-spinner {
   width: 32px; height: 32px;

@@ -85,6 +85,7 @@
 
   window.addEventListener('resize', () => { resize(); initParticles(); });
   document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+  document.addEventListener('touchmove', e => { mouseX = e.touches[0].clientX; mouseY = e.touches[0].clientY; }, { passive: true });
 
   // Start when page loads
   if (document.readyState === 'complete') start();
