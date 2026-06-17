@@ -1,0 +1,45 @@
+<h2>📐 H5 页面整体架构</h2>
+<p class="subtitle">设计专业课程成果展示 · 移动端全屏滑动</p>
+
+<div class="section">
+  <p>我设计了 <strong>5 个主要版块</strong>，用户上下滑动浏览，类似一个微网站：</p>
+</div>
+
+<div class="cards">
+  <div class="card" data-choice="section1" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>🏠 封面 & 课程概览</h3>
+      <p>课程名称、slogan、参与人数/作品数/导师数等数据亮点，动态粒子背景</p>
+    </div>
+  </div>
+  <div class="card" data-choice="section2" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>📊 数据看板</h3>
+      <p>评分分布、技能掌握雷达图、方向分布饼图，卡片式动效入场</p>
+    </div>
+  </div>
+  <div class="card" data-choice="section3" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>🖼️ 作品画廊</h3>
+      <p>网格缩略图 → 点击全屏查看详情（含多图轮播、文字说明、3D模型标签）</p>
+    </div>
+  </div>
+  <div class="card" data-choice="section4" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>🌀 3D 作品展区</h3>
+      <p>独立版块，3-5个精选3D模型嵌入 Three.js 可拖拽查看</p>
+    </div>
+  </div>
+  <div class="card" data-choice="section5" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>👥 关于课程</h3>
+      <p>课程介绍、导师团队、联系方式/二维码等底部信息</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p style="text-align:center;color:var(--muted-color);margin-top:2rem;">
+    点击上面卡片可选择/取消选择。所有板块觉得 OK 吗？在终端告诉我 👇
+  </p>
+</div>
