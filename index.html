@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>数字设计创新实践 · 课程成果展</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
+</head>
+<body>
+  <!-- 侧边导航点 -->
+  <div id="nav-dots"></div>
+
+  <!-- 滚动容器 -->
+  <div id="app">
+
+    <!-- === Section 1: 封面 === -->
+    <section class="section" id="section-cover">
+      <canvas id="particle-canvas" style="position:absolute;inset:0;z-index:0;"></canvas>
+      <div class="section-inner" style="text-align:center;z-index:1;">
+        <div class="accent-label fade-in-up">2025 · 课程成果展</div>
+        <h1 class="fade-in-up stagger-1" style="margin-bottom:0.5rem;">数字设计<br>创新实践</h1>
+        <div class="gold-line fade-in-up stagger-2" style="margin:1.5rem auto;"></div>
+        <p class="subtitle fade-in-up stagger-2">30位学员 · 25件作品 · 6位导师</p>
+        <div class="fade-in-up stagger-3" style="margin-top:2rem;">
+          <span style="border:1px solid var(--accent);color:var(--accent);padding:0.4rem 1.2rem;border-radius:20px;font-size:0.8rem;">👇 下滑浏览</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Section 2: 数据看板 === -->
+    <section class="section" id="section-dashboard">
+      <div class="section-inner">
+        <div class="accent-label fade-in-up">课程数据</div>
+        <h2 class="fade-in-up stagger-1">成果看板</h2>
+        <div id="stat-cards" class="card-grid" style="margin:1.5rem 0;"></div>
+        <div class="fade-in-up stagger-4" style="margin-top:1rem;background:rgba(255,255,255,0.02);border-radius:12px;padding:1rem;border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-bottom:0.5rem;">技能雷达图</div>
+          <canvas id="radar-chart" style="width:100%;height:auto;max-height:220px;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Section 3: 作品画廊 === -->
+    <section class="section" id="section-gallery">
+      <div class="section-inner">
+        <div class="accent-label fade-in-up">学生作品</div>
+        <h2 class="fade-in-up stagger-1">作品画廊</h2>
+        <div id="filter-tabs" class="filter-tabs fade-in-up stagger-2"></div>
+        <div id="gallery-grid" class="gallery-grid fade-in-up stagger-3"></div>
+      </div>
+    </section>
+
+    <!-- === Section 4: 3D 展区 === -->
+    <section class="section" id="section-3d">
+      <div class="section-inner" style="display:flex;flex-direction:column;align-items:center;">
+        <div class="accent-label fade-in-up">3D 体验</div>
+        <h2 class="fade-in-up stagger-1">三维作品展区</h2>
+        <div class="fade-in-up stagger-2" style="margin-top:0.8rem;position:relative;width:100%;display:flex;flex-direction:column;align-items:center;">
+          <div id="three-container">
+            <div id="model-loading" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,10,26,0.8);z-index:5;transition:opacity 0.3s;">
+              <div class="loading-spinner"></div>
+            </div>
+            <button id="auto-rotate-btn" class="auto-rotate-btn">⟳ 自动旋转</button>
+            <div class="three-controls">
+              <button id="prev-model" class="three-btn">◀</button>
+              <span id="model-name" style="font-size:0.75rem;color:var(--text-secondary);min-width:60px;text-align:center;">占位模型</span>
+              <button id="next-model" class="three-btn">▶</button>
+            </div>
+          </div>
+          <div id="model-thumbnails" class="model-thumbnails fade-in-up stagger-3"></div>
+          <p style="font-size:0.6rem;color:var(--text-muted);margin-top:0.5rem;">🖱️ 拖拽旋转 · 双指缩放</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Section 5: 关于课程 === -->
+    <section class="section" id="section-about">
+      <div class="section-inner">
+        <div class="accent-label fade-in-up">关于课程</div>
+        <h2 class="fade-in-up stagger-1">了解更多</h2>
+        <div class="fade-in-up stagger-2" style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;margin-bottom:1.5rem;" id="course-desc">
+          本课程聚焦数字设计前沿领域，涵盖3D建模、UI/UX设计、动效设计等方向，致力于培养具有创新思维和实践能力的复合型设计人才。
+        </div>
+        <div class="accent-label fade-in-up stagger-2" style="font-size:0.7rem;">导师团队</div>
+        <div id="mentor-list" class="avatar-list fade-in-up stagger-3" style="margin-bottom:1.5rem;"></div>
+        <div class="cta-box fade-in-up stagger-4">
+          <div style="font-size:0.85rem;color:var(--accent);margin-bottom:0.3rem;">📧 联系我们</div>
+          <div class="email" id="contact-email">design@university.edu.cn</div>
+          <button class="cta-btn" onclick="alert('了解更多功能即将上线')">了解更多 →</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 作品详情弹层 -->
+  <div class="modal-overlay" id="detail-modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-carousel" id="modal-carousel"></div>
+    <div class="modal-content">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+        <h2 id="modal-title"></h2>
+        <span style="font-size:0.7rem;color:var(--text-muted);" id="modal-counter"></span>
+      </div>
+      <span class="category-tag" id="modal-category"></span>
+      <p id="modal-desc"></p>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;" id="modal-author"></p>
+      <div style="display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;">
+        <button id="prev-btn" class="cta-btn" style="padding:0.3rem 1rem;">← 上一个</button>
+        <button id="next-btn" class="cta-btn" style="padding:0.3rem 1rem;">下一个 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: 按加载顺序，data.js 最先 -->
+  <script src="js/data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/3d/viewer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
